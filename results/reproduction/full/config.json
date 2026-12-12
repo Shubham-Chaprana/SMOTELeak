@@ -1,0 +1,37 @@
+{
+  "sizes": [
+    100,
+    250,
+    500,
+    1000
+  ],
+  "balances": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100
+  ],
+  "repetitions": 100,
+  "attempted": 8000,
+  "successful": 7900,
+  "failed": 100,
+  "resumed_from_rows": 7300,
+  "workers": 6,
+  "resume_elapsed_seconds": 1099.509294100004
+}

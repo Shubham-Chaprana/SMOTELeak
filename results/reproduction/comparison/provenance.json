@@ -1,0 +1,7 @@
+{
+  "archive": "ResamplingBias-main.zip",
+  "source": "simulation/results.dump",
+  "sha256": "0d3901241547a2707fa4b085a54e4ab51941ac93802022c5cfbf2e60ec578fa2",
+  "url": "https://github.com/aydindemircioglu/ResamplingBias",
+  "note": "Original raw records converted from restricted pickle; repetition is archive order, not a matched random seed."
+}

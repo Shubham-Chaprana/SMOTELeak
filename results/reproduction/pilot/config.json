@@ -1,0 +1,16 @@
+{
+  "sizes": [
+    500
+  ],
+  "balances": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "repetitions": 10,
+  "attempted": 40,
+  "successful": 40,
+  "failed": 0,
+  "elapsed_seconds": 48.052568600000086
+}

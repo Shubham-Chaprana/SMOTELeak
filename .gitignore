@@ -1,0 +1,36 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary files and checkpoints
+*.tmp
+*.bak
+*.backup.csv
+*.before_resume.csv
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Local evidence
+evidence/
+
+results/reproduction/comparison/original_raw.csv
