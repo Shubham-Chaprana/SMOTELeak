@@ -1,0 +1,21 @@
+{
+  "sizes": [
+    250,
+    500,
+    1000
+  ],
+  "balances": [
+    10,
+    25,
+    50,
+    75,
+    100
+  ],
+  "repetitions": 100,
+  "attempted": 1500,
+  "completed": 1500,
+  "workers": 8,
+  "seed_base": 2026,
+  "resumed_from_rows": 0,
+  "session_elapsed_seconds": 723.2493926000025
+}

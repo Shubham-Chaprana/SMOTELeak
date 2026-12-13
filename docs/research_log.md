@@ -20,3 +20,35 @@ Reconstructed retrospectively from project conversation, supplied scripts and sa
 - Final repository audit confirmed 8,000 experimental records, zero duplicate experiment keys and zero seed mismatches.
 - Three automated tests passed during the sandbox pre-commit audit.
 
+
+### Additional computational validation
+
+- All 50 sequential and parallel pilot records matched exactly.
+- Completed checkpoint recovery was successfully verified.
+- No experimental records were recomputed during checkpoint recovery.
+
+## Sprint 2 - Controlled extension
+
+- Designed a fixed-test-set experiment with three pipelines,
+  matched original training observations and matched SMOTE counts.
+- Initial seed-42 experiment produced AUC inflation of 0.2835.
+- Exploratory 10-seed pilot produced mean inflation of 0.3867.
+- Eleven automated tests passed.
+- Implemented deterministic multiprocessing and checkpoint recovery.
+- Formal pilot completed 50 comparisons across five imbalance ratios.
+- Sequential pilot runtime: 68.4875 seconds.
+- Eight-worker pilot runtime: 12.9395 seconds.
+- Observed pilot speedup: 5.29x.
+- Sequential and parallel pilot records matched exactly.
+- Completed checkpoint recovery verified without recomputation.
+- Full experiment completed 1500 comparisons in 723.2494 seconds.
+- Positive inflation observed in 1165 of 1200 imbalanced runs.
+- All 12 imbalanced conditions had individual 95% confidence
+  intervals entirely above zero.
+- All 300 balanced negative controls produced zero inflation.
+- Generated statistical summaries and three figures in PNG and SVG.
+- Independent repository audit recalculated statistical results
+  and confirmed exact pilot-to-full-run record equality.
+- Pilot configuration was overwritten during checkpoint verification;
+  original execution timing is preserved in the report and research log.
+- Further synthetic experiments deferred to avoid scope expansion.
