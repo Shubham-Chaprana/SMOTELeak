@@ -1,0 +1,37 @@
+{
+  "experiment": {
+    "datasets": [
+      "blood_transfusion",
+      "ecoli",
+      "yeast"
+    ],
+    "dataset_checksums": {
+      "blood_transfusion": "1f6d5f3e6dd5b127b006e1ed663862360ba5eacfbf6bc3a66cf1e7cb3797c69f",
+      "ecoli": "04172aea72e5cf305183f56fcd688df25ae67e2511ac832c9b3cfa8fbf12e462",
+      "yeast": "3849a3281619daab73a268a0c9b6eda257d2c0bec7774f3f2cb047bd7521fc4e"
+    },
+    "models": [
+      "logistic_regression",
+      "random_forest",
+      "xgboost"
+    ],
+    "pipelines": [
+      "baseline",
+      "correct_smote",
+      "incorrect_smote",
+      "controlled_smote"
+    ],
+    "folds": 5,
+    "repetitions": 1,
+    "base_seed": 2026,
+    "script_sha256": "2d8ff6cebc8329c394f3e6b8c03124d0dba42f87829794d06fe8891801b5a10f"
+  },
+  "runs": [
+    {
+      "workers": 1,
+      "elapsed_seconds": 38.44521440000972,
+      "completed_tasks": 3,
+      "total_tasks": 3
+    }
+  ]
+}
