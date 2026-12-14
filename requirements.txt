@@ -19,7 +19,6 @@ pytest==9.2.0
 python-dateutil==4.0.0
 pytz==2026.6
 scikit-learn==1.8.0
-scipy==1.18.1
 sklearn-compat==0.1.7
 threadpoolctl==3.8.0
 tzdata==2026.6

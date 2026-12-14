@@ -3,17 +3,24 @@
     "datasets": [
       "blood_transfusion",
       "ecoli",
-      "yeast"
+      "yeast",
+      "wine_quality",
+      "page_blocks"
     ],
     "dataset_checksums": {
       "blood_transfusion": "1f6d5f3e6dd5b127b006e1ed663862360ba5eacfbf6bc3a66cf1e7cb3797c69f",
       "ecoli": "04172aea72e5cf305183f56fcd688df25ae67e2511ac832c9b3cfa8fbf12e462",
-      "yeast": "3849a3281619daab73a268a0c9b6eda257d2c0bec7774f3f2cb047bd7521fc4e"
+      "yeast": "3849a3281619daab73a268a0c9b6eda257d2c0bec7774f3f2cb047bd7521fc4e",
+      "wine_quality": "80a402a5bf0df14f74a0a3c40909cb06e7419aa4baae9f3562d0289a1bad5711",
+      "page_blocks": "0ec920ee214a60683c154adfa558b0d8738b6b3c0b3387f5412865f97ca886b3"
     },
     "models": [
       "logistic_regression",
       "random_forest",
-      "xgboost"
+      "xgboost",
+      "svm",
+      "knn",
+      "naive_bayes"
     ],
     "pipelines": [
       "baseline",
@@ -24,14 +31,14 @@
     "folds": 5,
     "repetitions": 1,
     "base_seed": 2026,
-    "script_sha256": "2d8ff6cebc8329c394f3e6b8c03124d0dba42f87829794d06fe8891801b5a10f"
+    "script_sha256": "be4d858e92d9e9054e79b793331253ee21f326c8db0498cf6db25f55e175583b"
   },
   "runs": [
     {
       "workers": 8,
-      "elapsed_seconds": 13.39180369998212,
-      "completed_tasks": 3,
-      "total_tasks": 3
+      "elapsed_seconds": 45.33241360000102,
+      "completed_tasks": 5,
+      "total_tasks": 5
     }
   ]
 }

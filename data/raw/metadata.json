@@ -103,5 +103,83 @@
     "duplicate_feature_rows": 31,
     "constant_features": [],
     "sha256": "3849a3281619daab73a268a0c9b6eda257d2c0bec7774f3f2cb047bd7521fc4e"
+  },
+  {
+    "name": "wine_quality",
+    "uci_id": 186,
+    "doi": "10.24432/C56S3T",
+    "source": "https://doi.org/10.24432/C56S3T",
+    "license": "CC BY 4.0",
+    "positive_class": "quality >= 7",
+    "original_class_counts": {
+      "6": 2198,
+      "5": 1457,
+      "7": 880,
+      "8": 175,
+      "4": 163,
+      "3": 20,
+      "9": 5
+    },
+    "samples": 4898,
+    "features": 11,
+    "feature_names": [
+      "fixed_acidity",
+      "volatile_acidity",
+      "citric_acid",
+      "residual_sugar",
+      "chlorides",
+      "free_sulfur_dioxide",
+      "total_sulfur_dioxide",
+      "density",
+      "pH",
+      "sulphates",
+      "alcohol"
+    ],
+    "negative_samples": 3838,
+    "positive_samples": 1060,
+    "imbalance_ratio": 3.620754716981132,
+    "missing_values": 0,
+    "duplicate_rows": 937,
+    "duplicate_feature_rows": 937,
+    "constant_features": [],
+    "sha256": "80a402a5bf0df14f74a0a3c40909cb06e7419aa4baae9f3562d0289a1bad5711",
+    "subset": "white wine"
+  },
+  {
+    "name": "page_blocks",
+    "uci_id": 78,
+    "doi": "10.24432/C5J590",
+    "source": "https://doi.org/10.24432/C5J590",
+    "license": "CC BY 4.0",
+    "positive_class": "class != 1",
+    "original_class_counts": {
+      "1": 4913,
+      "2": 329,
+      "5": 115,
+      "4": 88,
+      "3": 28
+    },
+    "samples": 5473,
+    "features": 10,
+    "feature_names": [
+      "height",
+      "length",
+      "area",
+      "eccen",
+      "p_black",
+      "p_and",
+      "mean_tr",
+      "blackpix",
+      "blackand",
+      "wb_trans"
+    ],
+    "negative_samples": 4913,
+    "positive_samples": 560,
+    "imbalance_ratio": 8.773214285714285,
+    "missing_values": 0,
+    "duplicate_rows": 70,
+    "duplicate_feature_rows": 80,
+    "constant_features": [],
+    "sha256": "0ec920ee214a60683c154adfa558b0d8738b6b3c0b3387f5412865f97ca886b3"
   }
 ]

@@ -22,24 +22,30 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.naive_bayes import GaussianNB
 from xgboost import XGBClassifier
+
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "raw"
-
 DATASETS = {
     "blood_transfusion": 176,
     "ecoli": 39,
     "yeast": 110,
+    "wine_quality": 186,
+    "page_blocks": 78,
 }
-
 MODELS = [
     "logistic_regression",
     "random_forest",
     "xgboost",
+    "svm",
+    "knn",
+    "naive_bayes",
 ]
-
 PIPELINES = [
     "baseline",
     "correct_smote",
@@ -119,8 +125,27 @@ def build_model(name, seed):
             n_jobs=1,
         )
 
-    raise ValueError(f"Unknown model: {name}")
+    if name == "svm":
+        return SVC(
+            kernel="rbf",
+            C=1.0,
+            gamma="scale",
+            probability=False,
+            random_state=seed,
+            cache_size=200,
+        )
 
+    if name == "knn":
+        return KNeighborsClassifier(
+            n_neighbors=5,
+            weights="uniform",
+            n_jobs=1,
+        )
+
+    if name == "naive_bayes":
+        return GaussianNB()
+
+    raise ValueError(f"Unknown model: {name}")
 
 def oversample(X, y, seed):
     return SMOTE(
@@ -230,7 +255,10 @@ def evaluate(
     model = build_model(model_name, seed)
     model.fit(X_train, y_train)
 
-    scores = model.predict_proba(X_test)[:, 1]
+    if model_name == "svm":
+        scores = model.decision_function(X_test)
+    else:
+        scores = model.predict_proba(X_test)[:, 1]
 
     return {
         "dataset": dataset,
@@ -248,7 +276,6 @@ def evaluate(
             average_precision_score(y_test, scores)
         ),
     }
-
 
 def run_repetition(task):
     name, repetition = task
@@ -452,7 +479,7 @@ def main():
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
-        "--repetitions", type=int, default=10
+        "--repetitions", type=int, default=30
     )
 
     parser.add_argument(

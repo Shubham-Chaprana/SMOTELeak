@@ -5,25 +5,28 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from sklearn.metrics import average_precision_score, roc_auc_score
+from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.preprocessing import StandardScaler
+
 sys.path.insert(
     0, str(Path(__file__).resolve().parents[1] / "src")
 )
 
 from real_world_experiment import (
+    BASE_SEED,
     DATASETS,
+    FOLDS,
     MODELS,
     PIPELINES,
     build_model,
+    load_checkpoint,
     load_dataset,
     make_seed,
     prepare_controlled_pipelines,
-    validate_split,
     save_checkpoint,
-    load_checkpoint,
+    validate_split,
 )
-
-from sklearn.model_selection import StratifiedGroupKFold
-from sklearn.preprocessing import StandardScaler
 
 
 @pytest.fixture
@@ -36,9 +39,9 @@ def split(dataset):
     X, y, groups = dataset
 
     cv = StratifiedGroupKFold(
-        n_splits=5,
+        n_splits=FOLDS,
         shuffle=True,
-        random_state=2026,
+        random_state=BASE_SEED,
     )
 
     return next(cv.split(X, y, groups))
@@ -62,6 +65,8 @@ def test_dataset_integrity(name):
         "blood_transfusion": (748, 4, 178),
         "ecoli": (336, 7, 35),
         "yeast": (1484, 8, 51),
+        "wine_quality": (4898, 11, 1060),
+        "page_blocks": (5473, 10, 560),
     }
 
     samples, features, positives = expected[name]
@@ -70,28 +75,43 @@ def test_dataset_integrity(name):
     assert len(y) == len(groups) == samples
     assert y.sum() == positives
     assert np.isfinite(X).all()
+    assert set(np.unique(y)) == {0, 1}
 
 
 @pytest.mark.parametrize("name", list(DATASETS))
 def test_grouped_folds(name):
     X, y, groups = load_dataset(name)
 
-    for repetition in range(10):
+    full_counts = np.bincount(y, minlength=2)
+    full_synthetic = full_counts[0] - full_counts[1]
+
+    for repetition in range(30):
         cv = StratifiedGroupKFold(
-            n_splits=5,
+            n_splits=FOLDS,
             shuffle=True,
-            random_state=2026 + repetition,
+            random_state=BASE_SEED + repetition,
         )
 
         seen = []
 
         for train, test in cv.split(X, y, groups):
             validate_split(y, groups, train, test)
-            seen.extend(test.tolist())
 
-            assert not np.intersect1d(
-                train, test
-            ).size
+            assert not np.intersect1d(train, test).size
+
+            train_counts = np.bincount(
+                y[train], minlength=2
+            )
+
+            assert train_counts[0] >= train_counts[1]
+
+            required_synthetic = (
+                train_counts[0] - train_counts[1]
+            )
+
+            assert required_synthetic <= full_synthetic
+
+            seen.extend(test.tolist())
 
         assert sorted(seen) == list(range(len(y)))
 
@@ -117,7 +137,9 @@ def test_matched_training_sizes(pipelines):
         np.bincount(y_controlled),
     )
 
-    assert np.bincount(y_clean)[0] == np.bincount(y_clean)[1]
+    counts = np.bincount(y_clean)
+
+    assert counts[0] == counts[1]
 
 
 def test_original_training_preserved(pipelines):
@@ -191,20 +213,39 @@ def test_seed_reproducibility():
 
 @pytest.mark.parametrize("name", MODELS)
 def test_model_predictions(name, pipelines):
-    X_train, y_train, X_test, _ = pipelines["correct_smote"]
+    X_train, y_train, X_test, y_test = pipelines[
+        "correct_smote"
+    ]
 
     model = build_model(name, seed=42)
     model.fit(X_train, y_train)
 
-    probabilities = model.predict_proba(X_test)
+    assert np.array_equal(model.classes_, [0, 1])
 
-    assert probabilities.shape == (len(X_test), 2)
-    assert np.isfinite(probabilities).all()
-    assert ((probabilities >= 0) & (probabilities <= 1)).all()
+    if name == "svm":
+        scores = model.decision_function(X_test)
+    else:
+        probabilities = model.predict_proba(X_test)
 
-    np.testing.assert_allclose(
-        probabilities.sum(axis=1), 1.0, atol=1e-6
-    )
+        assert probabilities.shape == (len(X_test), 2)
+        assert np.isfinite(probabilities).all()
+        assert np.all(
+            (probabilities >= 0) & (probabilities <= 1)
+        )
+        assert np.allclose(
+            probabilities.sum(axis=1), 1.0
+        )
+
+        scores = probabilities[:, 1]
+
+    assert scores.shape == (len(X_test),)
+    assert np.isfinite(scores).all()
+
+    auc = roc_auc_score(y_test, scores)
+    ap = average_precision_score(y_test, scores)
+
+    assert 0 <= auc <= 1
+    assert 0 <= ap <= 1
 
 
 @pytest.fixture
@@ -219,7 +260,7 @@ def checkpoint_rows():
             "roc_auc": 0.75,
             "average_precision": 0.60,
         }
-        for fold in range(5)
+        for fold in range(FOLDS)
         for model in MODELS
         for pipeline in PIPELINES
     ]
@@ -234,8 +275,20 @@ def test_checkpoint_roundtrip(tmp_path, checkpoint_rows):
         path, [("ecoli", 0)]
     )
 
-    assert len(rows) == 60
+    assert len(rows) == FOLDS * len(MODELS) * len(PIPELINES)
     assert completed == {("ecoli", 0)}
+
+    expected = pd.DataFrame(checkpoint_rows)
+    actual = pd.DataFrame(rows)
+
+    key = ["dataset", "repetition", "fold", "model", "pipeline"]
+
+    expected = expected.sort_values(key).reset_index(drop=True)
+    actual = actual.sort_values(key).reset_index(drop=True)
+
+    pd.testing.assert_frame_equal(
+        expected, actual, check_exact=True
+    )
 
 
 def test_incomplete_checkpoint(tmp_path, checkpoint_rows):
