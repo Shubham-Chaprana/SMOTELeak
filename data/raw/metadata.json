@@ -1,0 +1,107 @@
+[
+  {
+    "name": "blood_transfusion",
+    "uci_id": 176,
+    "doi": "10.24432/C5GS39",
+    "source": "https://doi.org/10.24432/C5GS39",
+    "license": "CC BY 4.0",
+    "positive_class": "1",
+    "original_class_counts": {
+      "0": 570,
+      "1": 178
+    },
+    "samples": 748,
+    "features": 4,
+    "feature_names": [
+      "Recency",
+      "Frequency",
+      "Monetary",
+      "Time"
+    ],
+    "negative_samples": 570,
+    "positive_samples": 178,
+    "imbalance_ratio": 3.202247191011236,
+    "missing_values": 0,
+    "duplicate_rows": 215,
+    "duplicate_feature_rows": 246,
+    "constant_features": [],
+    "sha256": "1f6d5f3e6dd5b127b006e1ed663862360ba5eacfbf6bc3a66cf1e7cb3797c69f"
+  },
+  {
+    "name": "ecoli",
+    "uci_id": 39,
+    "doi": "10.24432/C5388M",
+    "source": "https://doi.org/10.24432/C5388M",
+    "license": "CC BY 4.0",
+    "positive_class": "imU",
+    "original_class_counts": {
+      "cp": 143,
+      "im": 77,
+      "pp": 52,
+      "imU": 35,
+      "om": 20,
+      "omL": 5,
+      "imL": 2,
+      "imS": 2
+    },
+    "samples": 336,
+    "features": 7,
+    "feature_names": [
+      "mcg",
+      "gvh",
+      "lip",
+      "chg",
+      "aac",
+      "alm1",
+      "alm2"
+    ],
+    "negative_samples": 301,
+    "positive_samples": 35,
+    "imbalance_ratio": 8.6,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "duplicate_feature_rows": 0,
+    "constant_features": [],
+    "sha256": "04172aea72e5cf305183f56fcd688df25ae67e2511ac832c9b3cfa8fbf12e462"
+  },
+  {
+    "name": "yeast",
+    "uci_id": 110,
+    "doi": "10.24432/C5KG68",
+    "source": "https://doi.org/10.24432/C5KG68",
+    "license": "CC BY 4.0",
+    "positive_class": "ME2",
+    "original_class_counts": {
+      "CYT": 463,
+      "NUC": 429,
+      "MIT": 244,
+      "ME3": 163,
+      "ME2": 51,
+      "ME1": 44,
+      "EXC": 35,
+      "VAC": 30,
+      "POX": 20,
+      "ERL": 5
+    },
+    "samples": 1484,
+    "features": 8,
+    "feature_names": [
+      "mcg",
+      "gvh",
+      "alm",
+      "mit",
+      "erl",
+      "pox",
+      "vac",
+      "nuc"
+    ],
+    "negative_samples": 1433,
+    "positive_samples": 51,
+    "imbalance_ratio": 28.098039215686274,
+    "missing_values": 0,
+    "duplicate_rows": 31,
+    "duplicate_feature_rows": 31,
+    "constant_features": [],
+    "sha256": "3849a3281619daab73a268a0c9b6eda257d2c0bec7774f3f2cb047bd7521fc4e"
+  }
+]
