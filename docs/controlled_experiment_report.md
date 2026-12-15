@@ -19,7 +19,7 @@ All pipelines shared the same original training and test observations.
 Both SMOTE pipelines had identical training class counts.
 
 The experiment retained the source-aligned SVM configuration from
-Sprint 1 and introduced stratified holdout splitting.
+the original reproduction and introduced stratified holdout splitting.
 
 ## Experimental configuration
 
@@ -92,10 +92,10 @@ present in the original incorrect-resampling experiment.
 - Confidence intervals are condition-specific and unadjusted
   for multiple comparisons.
 - Pilot timing comparisons are not controlled hardware benchmarks.
-- Differences from Sprint 1 cannot be directly interpreted as
+- Differences from the original reproduction cannot be directly interpreted as
   the isolated contribution of test-set alteration.
 
-Real-world generalisability will be investigated in Sprint 3.
+The subsequent [real-world benchmark](real_world_experiment_report.md) extends this evaluation to five datasets and six classifiers.
 
 ## Reproducibility
 

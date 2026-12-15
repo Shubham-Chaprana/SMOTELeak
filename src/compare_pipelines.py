@@ -31,7 +31,6 @@ def compare_pipelines(seed=42):
 
     X, y = generate_data(seed=seed)
 
-    # Split original data
     X_train, X_test, y_train, y_test = train_test_split(
         X, y,
         test_size=0.2,

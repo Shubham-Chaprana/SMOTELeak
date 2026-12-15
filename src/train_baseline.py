@@ -10,7 +10,6 @@ from generate_data import generate_data
 def main():
     X, y = generate_data()
 
-    # Split the original dataset
     X_train, X_test, y_train, y_test = train_test_split(
         X,
         y,
@@ -19,23 +18,18 @@ def main():
         stratify=y
     )
 
-    # Initialise the classifier
     model = SVC(
         kernel="rbf",
         C=50,
         gamma=500
     )
 
-    # Train the model
     model.fit(X_train, y_train)
 
-    # Predict classes
     y_pred = model.predict(X_test)
 
-    # Obtain continuous decision scores
     y_scores = model.decision_function(X_test)
 
-    # Evaluate performance
     accuracy = accuracy_score(y_test, y_pred)
     auc = roc_auc_score(y_test, y_scores)
 

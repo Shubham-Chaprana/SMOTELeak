@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark in your research, please cite it using the metadata below."
+title: "LeakBench: Reproduction and Controlled Evaluation of SMOTE-Induced Data Leakage"
+type: software
+authors:
+  - given-names: Shubham
+    family-names: Chaprana
+version: 1.0.0
+license: MIT
+abstract: >-
+  An independent reproduction and controlled empirical evaluation
+  of SMOTE-induced data leakage in machine learning pipelines.
+  The benchmark includes synthetic experiments and real-world
+  evaluation across five datasets and six classifiers.
+keywords:
+  - machine learning
+  - data leakage
+  - SMOTE
+  - imbalanced classification
+  - reproducibility
+  - benchmarking

@@ -9,10 +9,23 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from scipy.stats import t
-
+import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results" / "controlled" / "full"
+
+parser = argparse.ArgumentParser(
+    description="Analyze controlled leakage experiments"
+)
+
+parser.add_argument(
+    "--input",
+    type=Path,
+    default=ROOT / "results" / "controlled" / "full",
+    help="Directory containing full experimental results"
+)
+
+args = parser.parse_args()
+OUT = args.input.resolve()
 
 df = pd.read_csv(
     OUT / "raw.csv",
@@ -242,7 +255,6 @@ ax.grid(axis="y", alpha=0.2)
 save_figure(fig, "controlled_inflation_distribution")
 
 
-# Print final audit
 imbalanced = df[df["Balance"] < 100]
 
 positive = int((imbalanced["inflation"] > 0).sum())

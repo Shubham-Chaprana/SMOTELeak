@@ -16,9 +16,6 @@ from sklearn.model_selection import train_test_split
 from reproduce_paper import generate_data, evaluate
 
 
-# ============================================================
-# 1. Controlled experimental pipelines
-# ============================================================
 
 def controlled_experiment(n=500, balance=10, seed=42):
     X, y = generate_data(n, balance, seed)
@@ -123,9 +120,6 @@ def controlled_experiment(n=500, balance=10, seed=42):
     }
 
 
-# ============================================================
-# 2. Deterministic experiment execution
-# ============================================================
 
 def experiment_seed(n, balance, repetition):
     return int(
@@ -151,9 +145,6 @@ def run_one(task):
     }
 
 
-# ============================================================
-# 3. Atomic checkpoint saving
-# ============================================================
 
 def save_checkpoint(rows, path):
     df = pd.DataFrame(rows).sort_values(
@@ -167,9 +158,6 @@ def save_checkpoint(rows, path):
     temporary.replace(path)
 
 
-# ============================================================
-# 4. Checkpoint recovery and validation
-# ============================================================
 
 def load_checkpoint(raw_path, expected):
     if not raw_path.exists():
@@ -231,9 +219,6 @@ def load_checkpoint(raw_path, expected):
     return rows, set(keys)
 
 
-# ============================================================
-# 5. Statistical summary
-# ============================================================
 
 def generate_summary(df):
     return df.groupby(["N", "Balance"]).agg(
@@ -258,9 +243,6 @@ def generate_summary(df):
     ).reset_index()
 
 
-# ============================================================
-# 6. Main experiment runner
-# ============================================================
 
 def main():
     parser = argparse.ArgumentParser(
@@ -289,7 +271,6 @@ def main():
     if args.workers < 1:
         parser.error("--workers must be at least 1")
 
-    # Experimental grid
     sizes = [500] if args.pilot else [250, 500, 1000]
 
     balances = [10, 25, 50, 75, 100]
@@ -316,7 +297,6 @@ def main():
 
     expected = set(tasks)
 
-    # Recover previous results
     rows, completed = load_checkpoint(
         raw_path,
         expected
@@ -359,11 +339,9 @@ def main():
                 flush=True
             )
 
-    # Execute remaining experiments
     if pending:
         try:
             if args.workers == 1:
-                # True sequential execution
                 for task in pending:
                     record_result(run_one(task))
 
@@ -399,7 +377,6 @@ def main():
     else:
         print("Checkpoint complete. No experiments rerun.")
 
-    # Load complete results
     df = pd.read_csv(
         raw_path,
         float_precision="round_trip"
@@ -408,7 +385,6 @@ def main():
     if len(df) != total:
         raise RuntimeError("Experiment incomplete")
 
-    # Generate statistical summary
     summary = generate_summary(df)
 
     summary.to_csv(
@@ -416,7 +392,6 @@ def main():
         index=False
     )
 
-    # Save experiment metadata
     metadata = {
         "sizes": sizes,
         "balances": balances,
@@ -445,9 +420,6 @@ def main():
     print("\nSaved to:", output)
 
 
-# ============================================================
-# 7. Windows multiprocessing entry point
-# ============================================================
 
 if __name__ == "__main__":
     mp.freeze_support()

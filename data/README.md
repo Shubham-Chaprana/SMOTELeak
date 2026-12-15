@@ -4,17 +4,23 @@ The real-world benchmark uses five datasets from the UCI Machine Learning Reposi
 
 ## Sources
 
-| Dataset | DOI | Positive class | License |
+| Dataset | Creator(s) | DOI | Positive class |
 |---|---|---|---|
-| Blood Transfusion Service Center | https://doi.org/10.24432/C5GS39 | 1 | CC BY 4.0 |
-| Ecoli | https://doi.org/10.24432/C5388M | imU | CC BY 4.0 |
-| Yeast | https://doi.org/10.24432/C5KG68 | ME2 | CC BY 4.0 |
-| Wine Quality | https://doi.org/10.24432/C56S3T | Quality >= 7 | CC BY 4.0 |
-| Page Blocks Classification | https://doi.org/10.24432/C5J590 | Class != 1 | CC BY 4.0 |
+| Blood Transfusion Service Center | I-Cheng Yeh | https://doi.org/10.24432/C5GS39 | 1 |
+| Ecoli | Kenta Nakai | https://doi.org/10.24432/C5388M | imU |
+| Yeast | Kenta Nakai | https://doi.org/10.24432/C5KG68 | ME2 |
+| Wine Quality | Cortez et al. | https://doi.org/10.24432/C56S3T | Quality >= 7 |
+| Page Blocks Classification | Donato Malerba | https://doi.org/10.24432/C5J590 | Class != 1 |
 
-Original dataset attribution is available through the DOI records above.
+All five datasets are distributed under the Creative Commons
+Attribution 4.0 International (CC BY 4.0) license.
 
 License: https://creativecommons.org/licenses/by/4.0/
+
+Full dataset citations are available through the DOI records above.
+
+The derived CSV files retain their respective source dataset
+licenses, independently of the LeakBench software license.
 
 ## Acquisition
 

@@ -1,1235 +1,605 @@
-\# Real-World Leakage Experiments
+# Real-World Leakage Experiments
 
-
-
-\## 1. Objective
-
-
+## 1. Objective
 
 The synthetic experiments established that applying SMOTE before
-
 data partitioning can inflate classification performance even
-
 when features and labels are statistically independent.
 
-
-
 This experiment investigates whether similar inflation occurs
-
 on real-world datasets and how its magnitude varies across
-
 datasets, classifiers and evaluation metrics.
 
-
-
 The primary objective is to measure performance differences
-
 between clean and contaminated oversampling pipelines while
-
 holding the original test observations and training class
-
 distributions constant.
-
-
 
 Secondary objectives are to:
 
+- Compare leakage susceptibility across classifiers.
+- Examine variation across datasets.
+- Evaluate the effect of correctly applied SMOTE relative to
+  training without oversampling.
+- Compare controlled contamination with conventional incorrect
+  oversampling before cross-validation.
 
-
-\- Compare leakage susceptibility across classifiers.
-
-\- Examine variation across datasets.
-
-\- Evaluate the effect of correctly applied SMOTE relative to
-
-&#x20; training without oversampling.
-
-\- Compare controlled contamination with conventional incorrect
-
-&#x20; oversampling before cross-validation.
-
-
-
-\## 2. Datasets
-
-
+## 2. Datasets
 
 Five publicly available datasets from the UCI Machine Learning
-
 Repository were used.
 
-
-
 | Dataset | Samples | Features | Negative | Positive | Imbalance ratio |
-
 |---|---:|---:|---:|---:|---:|
-
 | Blood Transfusion | 748 | 4 | 570 | 178 | 3.20:1 |
-
 | Ecoli | 336 | 7 | 301 | 35 | 8.60:1 |
-
 | Yeast | 1484 | 8 | 1433 | 51 | 28.10:1 |
-
 | Wine Quality | 4898 | 11 | 3838 | 1060 | 3.62:1 |
-
 | Page Blocks | 5473 | 10 | 4913 | 560 | 8.77:1 |
-
-
 
 The selected datasets contain 12,939 observations in total.
 
+### 2.1 Binary classification targets
 
-
-\### 2.1 Binary classification targets
-
-
-
-\- Blood Transfusion: original positive class.
-
-\- Ecoli: imU versus all other classes.
-
-\- Yeast: ME2 versus all other classes.
-
-\- Wine Quality: white wine samples with quality >= 7 versus
-
-&#x20; quality < 7.
-
-\- Page Blocks: non-text blocks versus text blocks.
-
-
+- Blood Transfusion: original positive class.
+- Ecoli: imU versus all other classes.
+- Yeast: ME2 versus all other classes.
+- Wine Quality: white wine samples with quality >= 7 versus
+  quality < 7.
+- Page Blocks: non-text blocks versus text blocks.
 
 The datasets were selected to cover different sample sizes,
-
 feature dimensions and class imbalance ratios.
 
-
-
 Dataset acquisition, target conversion, source references,
-
 checksums and licensing information are documented in
+[data/README.md](../data/README.md).
 
-\[data/README.md](../data/README.md).
-
-
-
-\### 2.2 Duplicate observations
-
-
+### 2.2 Duplicate observations
 
 Identical feature vectors occur in several datasets.
 
-
-
 To prevent identical original feature vectors from appearing
-
 in both training and test partitions, observations were grouped
-
 by their complete feature vectors.
 
-
-
 Stratified group cross-validation was used for the baseline,
-
 correct SMOTE and controlled SMOTE pipelines.
 
-
-
 All observations within the selected dataset populations were
-
 retained. Identical feature vectors do not necessarily represent
-
 duplicate individuals or independently collected observations.
 
-
-
-\## 3. Classifiers
-
-
+## 3. Classifiers
 
 Six classifiers representing different learning approaches
-
 were evaluated.
 
-
-
 | Classifier | Configuration |
-
 |---|---|
-
-| Logistic Regression | max\_iter=1000 |
-
+| Logistic Regression | max_iter=1000 |
 | Random Forest | 100 trees |
-
-| XGBoost | 100 trees, max\_depth=3, learning\_rate=0.1, hist tree method |
-
+| XGBoost | 100 trees, max_depth=3, learning_rate=0.1, hist tree method |
 | Support Vector Machine | RBF kernel, C=1.0, gamma=scale |
-
 | K-Nearest Neighbors | 5 neighbors, uniform weights |
-
 | Gaussian Naive Bayes | Default parameters |
 
-
-
 Parameters not explicitly specified use the defaults of the
-
 installed library versions.
-
-
 
 No dataset-specific hyperparameter optimization was performed.
 
-
-
 Random seeds were derived deterministically from the dataset,
-
 repetition, fold and classifier identifiers where applicable.
-
-
 
 All experiments were executed on CPU.
 
+## 4. Experimental pipelines
 
+### 4.1 Baseline
 
-\## 4. Experimental pipelines
+1. Partition the original dataset into training and test sets.
+2. Fit StandardScaler on the training observations.
+3. Transform training and test observations.
+4. Train the classifier without oversampling.
+5. Evaluate on the original test observations.
 
+### 4.2 Correct SMOTE
 
-
-\### 4.1 Baseline
-
-
-
-1\. Partition the original dataset into training and test sets.
-
-2\. Fit StandardScaler on the training observations.
-
-3\. Transform training and test observations.
-
-4\. Train the classifier without oversampling.
-
-5\. Evaluate on the original test observations.
-
-
-
-\### 4.2 Correct SMOTE
-
-
-
-1\. Use the same original training and test partitions as the
-
-&#x20;  baseline.
-
-2\. Fit StandardScaler on the original training observations.
-
-3\. Transform the training and test observations.
-
-4\. Apply SMOTE only to the training partition.
-
-5\. Train the classifier on the resampled training partition.
-
-6\. Evaluate on the original test observations.
-
-
+1. Use the same original training and test partitions as the
+   baseline.
+2. Fit StandardScaler on the original training observations.
+3. Transform the training and test observations.
+4. Apply SMOTE only to the training partition.
+5. Train the classifier on the resampled training partition.
+6. Evaluate on the original test observations.
 
 This pipeline represents leakage-free oversampling with
-
 respect to the evaluated preprocessing procedure.
 
+### 4.3 Controlled SMOTE
 
-
-\### 4.3 Controlled SMOTE
-
-
-
-1\. Use the same original training and test partitions as the
-
-&#x20;  baseline and correct SMOTE pipelines.
-
-2\. Fit StandardScaler only on the original training observations.
-
-3\. Transform the complete original dataset.
-
-4\. Generate synthetic minority observations using SMOTE on the
-
-&#x20;  complete transformed dataset.
-
-5\. Separate synthetic observations from original observations.
-
-6\. Sample synthetic observations without replacement to match
-
-&#x20;  the number generated by correct SMOTE.
-
-7\. Combine the selected synthetic observations with the original
-
-&#x20;  training observations.
-
-8\. Train the classifier and evaluate on the original test
-
-&#x20;  observations.
-
-
+1. Use the same original training and test partitions as the
+   baseline and correct SMOTE pipelines.
+2. Fit StandardScaler only on the original training observations.
+3. Transform the complete original dataset.
+4. Generate synthetic minority observations using SMOTE on the
+   complete transformed dataset.
+5. Separate synthetic observations from original observations.
+6. Sample synthetic observations without replacement to match
+   the number generated by correct SMOTE.
+7. Combine the selected synthetic observations with the original
+   training observations.
+8. Train the classifier and evaluate on the original test
+   observations.
 
 Original test observations are not directly included in the
-
 training set. However, they are available during synthetic
-
 sample generation.
 
-
-
 The correct and controlled pipelines have identical original
-
 training observations, test observations, training sizes and
-
 training class counts.
 
-
-
 The difference between their performance scores measures the
-
 effect of allowing held-out observations to influence the
-
 oversampling process under this experimental design.
 
-
-
 Individual synthetic sample parentage is not tracked. Therefore,
-
 not every synthetic observation in the controlled pipeline is
-
 necessarily influenced by a held-out observation.
 
+### 4.4 Incorrect SMOTE
 
-
-\### 4.4 Incorrect SMOTE
-
-
-
-1\. Fit StandardScaler on the complete original dataset.
-
-2\. Apply SMOTE to the complete transformed dataset.
-
-3\. Partition the resampled dataset using stratified
-
-&#x20;  cross-validation.
-
-4\. Train and evaluate the classifier on the resulting partitions.
-
-
+1. Fit StandardScaler on the complete original dataset.
+2. Apply SMOTE to the complete transformed dataset.
+3. Partition the resampled dataset using stratified
+   cross-validation.
+4. Train and evaluate the classifier on the resulting partitions.
 
 This pipeline represents a conventional incorrect evaluation
-
 workflow.
 
-
-
 Unlike the other pipelines, its test partitions can contain
-
 synthetic observations and have altered class distributions.
 
-
-
 It also does not preserve the original feature-vector grouping
-
 used by the other pipelines.
 
-
-
 Consequently, performance differences involving this pipeline
-
 cannot be attributed exclusively to SMOTE-related leakage.
 
-
-
-\## 5. Evaluation protocol
-
-
+## 5. Evaluation protocol
 
 The experiment used repeated five-fold cross-validation.
 
-
-
 | Parameter | Value |
-
 |---|---:|
-
 | Datasets | 5 |
-
 | Classifiers | 6 |
-
 | Pipelines | 4 |
-
 | Folds | 5 |
-
 | Repetitions | 30 |
-
 | Dataset-repetition tasks | 150 |
-
 | Total outer model fits | 18,000 |
-
 | Base seed | 2026 |
-
 | SMOTE neighbors | 5 |
-
 | Parallel workers | 8 |
 
-
-
 Each dataset-classifier-pipeline combination contains 150
-
 fold-level evaluations.
 
-
-
 The baseline, correct SMOTE and controlled SMOTE pipelines use
-
 StratifiedGroupKFold.
 
-
-
 The incorrect SMOTE pipeline uses StratifiedKFold after
-
 oversampling the complete dataset.
 
-
-
 The original training and test partitions were validated across
-
 all 750 grouped folds.
 
+## 6. Evaluation metrics
 
-
-\## 6. Evaluation metrics
-
-
-
-\### 6.1 ROC-AUC
-
-
+### 6.1 ROC-AUC
 
 ROC-AUC is the primary evaluation metric. It measures the
-
 ability of a classifier to rank positive observations above
-
 negative observations across classification thresholds.
 
-
-
-\### 6.2 Average Precision
-
-
+### 6.2 Average Precision
 
 Average Precision (AP) is the secondary evaluation metric.
-
 It summarizes precision-recall performance and is particularly
-
 informative for imbalanced classification problems.
 
-
-
 AP depends on the positive-class prevalence of the evaluation
-
 population.
 
-
-
 Therefore, AP values from the incorrect pipeline are not
-
 directly comparable with AP values obtained on the original
-
 test population.
 
-
-
 Both metrics were computed using continuous prediction scores.
-
-SVM decision scores were obtained using decision\_function.
-
+SVM decision scores were obtained using decision_function.
 The remaining classifiers used positive-class probabilities.
 
-
-
-\## 7. Statistical analysis
-
-
+## 7. Statistical analysis
 
 Fold-level metric values were averaged within each repetition.
 
-
-
 Each dataset-classifier-pipeline combination therefore contains
-
 30 repetition-level metric values.
-
-
 
 The primary comparison is:
 
-
-
-&#x20;   controlled\_delta = controlled\_smote - correct\_smote
-
-
+    controlled_delta = controlled_smote - correct_smote
 
 The effect of legitimate oversampling is measured using:
 
-
-
-&#x20;   correct\_delta = correct\_smote - baseline
-
-
+    correct_delta = correct_smote - baseline
 
 The conventional apparent performance difference is:
 
-
-
-&#x20;   incorrect\_delta = incorrect\_smote - correct\_smote
-
-
+    incorrect_delta = incorrect_smote - correct_smote
 
 Differences were calculated within corresponding repetitions.
 
-
-
 For the primary and legitimate oversampling comparisons, the
-
 original test partitions are matched.
 
-
-
 For the incorrect comparison, repetition identifiers are matched
-
 but the evaluation populations are different.
 
-
-
 The analysis reports means, standard deviations, medians,
-
 minimum and maximum differences, and the frequencies of
-
 positive, zero and negative differences.
 
-
-
 Overall means assign equal weight to each of the 30
-
 dataset-classifier combinations.
 
-
-
 Repeated cross-validation reuses observations across
-
 repetitions. The resulting measurements are not independent.
 
-
-
 The analysis is therefore descriptive. No independence-based
-
 significance tests or confidence intervals are reported.
 
+## 8. Results
 
-
-\## 8. Results
-
-
-
-\### 8.1 Controlled leakage
-
-
+### 8.1 Controlled leakage
 
 | Statistic | ROC-AUC | Average Precision |
-
 |---|---:|---:|
-
 | Mean difference | 0.035626 | 0.078934 |
-
 | Median difference | 0.025934 | 0.027989 |
-
 | Minimum combination mean | -0.002575 | -0.003684 |
-
 | Maximum combination mean | 0.163075 | 0.418566 |
-
 | Positive combination means | 28/30 | 29/30 |
-
 | Negative combination means | 2/30 | 1/30 |
-
 | Positive repetition differences | 848/900 | 800/900 |
 
-
-
 Controlled contamination increased mean ROC-AUC in 28 of 30
-
 dataset-classifier combinations and mean AP in 29 of 30.
 
-
-
 The overall mean increases were approximately 3.56 percentage
-
 points for ROC-AUC and 7.89 percentage points for AP.
 
-
-
 The results demonstrate that substantial performance inflation
-
 can occur without directly including original test observations
-
 in the training set or changing the test class distribution.
 
+![Controlled ROC-AUC differences](../results/real_world/full/controlled_vs_correct_roc_auc.png)
 
+![Controlled AP differences](../results/real_world/full/controlled_vs_correct_average_precision.png)
 
-!\[Controlled ROC-AUC differences](../results/real\_world/full/controlled\_vs\_correct\_roc\_auc.png)
-
-
-
-!\[Controlled AP differences](../results/real\_world/full/controlled\_vs\_correct\_average\_precision.png)
-
-
-
-\### 8.2 Classifier-level differences
-
-
+### 8.2 Classifier-level differences
 
 | Classifier | Mean ROC-AUC difference | Mean AP difference |
-
 |---|---:|---:|
-
 | K-Nearest Neighbors | 0.085524 | 0.146534 |
-
 | Random Forest | 0.052093 | 0.178962 |
-
 | XGBoost | 0.027773 | 0.081869 |
-
 | SVM | 0.026795 | 0.045003 |
-
 | Logistic Regression | 0.013333 | 0.006589 |
-
 | Gaussian Naive Bayes | 0.008241 | 0.014650 |
 
-
-
 K-Nearest Neighbors exhibited the largest mean ROC-AUC
-
 difference, while Random Forest exhibited the largest mean
-
 AP difference.
 
-
-
 Logistic Regression and Gaussian Naive Bayes exhibited smaller
-
 average differences.
 
-
-
 A possible explanation for the susceptibility of K-Nearest
-
 Neighbors is its reliance on local feature-space neighborhoods.
-
 SMOTE generates synthetic observations through interpolation
-
 between minority-class neighbors.
 
-
-
 Tree ensembles may also exploit local patterns introduced by
-
 contaminated synthetic observations.
 
-
-
 These explanations are hypotheses. The experiment does not
-
 independently establish the underlying mechanisms.
 
-
-
-\### 8.3 Dataset-level differences
-
-
+### 8.3 Dataset-level differences
 
 | Dataset | Mean ROC-AUC difference | Mean AP difference |
-
 |---|---:|---:|
-
 | Yeast | 0.072005 | 0.196588 |
-
 | Wine Quality | 0.047358 | 0.087840 |
-
 | Ecoli | 0.032147 | 0.082791 |
-
 | Blood Transfusion | 0.020413 | 0.010319 |
-
 | Page Blocks | 0.006210 | 0.017135 |
-
-
 
 Yeast exhibited the largest mean differences for both metrics.
 
-
-
 Page Blocks exhibited the smallest mean ROC-AUC difference,
-
 while Blood Transfusion exhibited the smallest mean AP
-
 difference.
 
-
-
 Although Yeast also has the largest class imbalance ratio,
-
 the dataset-level results do not establish a monotonic
-
 relationship between imbalance ratio and leakage magnitude.
 
-
-
 Dataset characteristics and baseline classifier performance
-
 may also influence the observed differences.
 
-
-
-\### 8.4 Representative combinations
-
-
+### 8.4 Representative combinations
 
 | Dataset | Classifier | Metric | Correct | Controlled | Difference |
-
 |---|---|---|---:|---:|---:|
-
 | Yeast | KNN | ROC-AUC | 0.8215 | 0.9845 | 0.1631 |
-
 | Wine Quality | KNN | ROC-AUC | 0.7915 | 0.9062 | 0.1147 |
-
 | Wine Quality | Random Forest | ROC-AUC | 0.8477 | 0.9462 | 0.0984 |
-
 | Yeast | Random Forest | AP | 0.4038 | 0.8223 | 0.4186 |
-
 | Yeast | KNN | AP | 0.2296 | 0.5541 | 0.3245 |
-
 | Wine Quality | Random Forest | AP | 0.6064 | 0.8548 | 0.2485 |
-
-
 
 Values are rounded independently.
 
-
-
 For Yeast with Random Forest, controlled contamination increased
-
 mean AP from approximately 0.404 to 0.822.
 
-
-
 This occurred despite identical original test observations
-
 and matched training class distributions.
 
-
-
-\### 8.5 Variability across repetitions
-
-
+### 8.5 Variability across repetitions
 
 Positive controlled ROC-AUC differences occurred in 848 of
-
 900 dataset-classifier-repetition combinations (94.22%).
 
-
-
 Positive controlled AP differences occurred in 800 of 900
-
 combinations (88.89%).
 
-
-
 Inflation was not universal. Negative and near-zero differences
-
 were also observed.
 
-
-
 Blood Transfusion with Gaussian Naive Bayes exhibited negative
-
 mean differences for both metrics.
 
-
-
 Page Blocks with Gaussian Naive Bayes exhibited a small negative
-
 mean ROC-AUC difference and a near-zero positive AP difference.
 
+![ROC-AUC difference distributions](../results/real_world/full/controlled_distribution_roc_auc.png)
 
+![AP difference distributions](../results/real_world/full/controlled_distribution_average_precision.png)
 
-!\[ROC-AUC difference distributions](../results/real\_world/full/controlled\_distribution\_roc\_auc.png)
-
-
-
-!\[AP difference distributions](../results/real\_world/full/controlled\_distribution\_average\_precision.png)
-
-
-
-\### 8.6 Correct SMOTE versus baseline
-
-
+### 8.6 Correct SMOTE versus baseline
 
 | Statistic | ROC-AUC | Average Precision |
-
 |---|---:|---:|
-
 | Mean difference | 0.004551 | -0.017810 |
-
 | Median difference | 0.000467 | -0.009500 |
-
 | Minimum combination mean | -0.018841 | -0.089762 |
-
 | Maximum combination mean | 0.046402 | 0.039432 |
-
 | Positive combination means | 16/30 | 6/30 |
-
 | Negative combination means | 14/30 | 24/30 |
 
-
-
 Correctly applied SMOTE produced a small positive mean ROC-AUC
-
 difference but a negative mean AP difference.
 
-
-
 AP decreased in 24 of the 30 evaluated dataset-classifier
-
 combinations.
 
-
-
 For Ecoli with KNN, mean AP decreased from 0.5915 without
-
 oversampling to 0.5018 with correct SMOTE. Controlled
-
 contamination increased the corresponding score to 0.6565.
 
-
-
 These results illustrate that contaminated evaluation can
-
 obscure the actual effect of an oversampling procedure.
 
-
-
 They do not establish that SMOTE is generally ineffective.
-
 Its usefulness depends on the dataset, classifier, metric,
-
 configuration and intended operating conditions.
 
+![Correct SMOTE versus baseline ROC-AUC](../results/real_world/full/correct_vs_baseline_roc_auc.png)
 
+![Correct SMOTE versus baseline AP](../results/real_world/full/correct_vs_baseline_average_precision.png)
 
-!\[Correct SMOTE versus baseline ROC-AUC](../results/real\_world/full/correct\_vs\_baseline\_roc\_auc.png)
-
-
-
-!\[Correct SMOTE versus baseline AP](../results/real\_world/full/correct\_vs\_baseline\_average\_precision.png)
-
-
-
-\### 8.7 Conventional incorrect evaluation
-
-
+### 8.7 Conventional incorrect evaluation
 
 | Statistic | ROC-AUC | Average Precision |
-
 |---|---:|---:|
-
 | Mean apparent difference | 0.059260 | 0.345311 |
-
 | Median apparent difference | 0.051212 | 0.315323 |
-
 | Minimum combination mean | -0.001719 | 0.060119 |
-
 | Maximum combination mean | 0.179934 | 0.739235 |
-
 | Positive combination means | 29/30 | 30/30 |
 
-
-
 The conventional incorrect pipeline produced substantially
-
 higher apparent performance scores in most combinations.
-
-
 
 However, these differences combine several effects:
 
-
-
-\- Synthetic sample generation before cross-validation.
-
-\- Scaling before cross-validation.
-
-\- Changes to the evaluation population.
-
-\- Changes to evaluation class prevalence.
-
-\- Differences in the partitioning protocol.
-
-
+- Synthetic sample generation before cross-validation.
+- Scaling before cross-validation.
+- Changes to the evaluation population.
+- Changes to evaluation class prevalence.
+- Differences in the partitioning protocol.
 
 The large AP differences are particularly affected by the
-
 altered positive-class prevalence.
 
-
-
 These values are reported as apparent performance differences,
-
 not as isolated estimates of leakage-induced inflation.
 
+![Pipeline ROC-AUC comparison](../results/real_world/full/pipeline_comparison.png)
 
-
-!\[Pipeline ROC-AUC comparison](../results/real\_world/full/pipeline\_comparison.png)
-
-
-
-\## 9. Computational execution
-
-
+## 9. Computational execution
 
 The experiment was executed on Windows using an Intel Core
-
 Ultra 5 125H processor.
 
-
-
 Parallel execution used eight worker processes with the spawn
-
 multiprocessing context.
 
-
-
 Model-level parallelism was restricted where supported to
-
 reduce nested parallel execution.
 
-
-
 The full benchmark completed 150 dataset-repetition tasks and
-
 18,000 outer model fits in 624.749939 seconds, approximately
-
 10 minutes and 25 seconds.
-
-
 
 No failed or missing result records were reported.
 
-
-
 The runner writes checkpoint files after completed tasks and
-
 validates experiment configuration and dataset checksums before
-
 resuming execution.
 
-
-
-\## 10. Validation
-
-
+## 10. Validation
 
 The following validation checks were completed:
 
-
-
-\- All 37 automated tests passed.
-
-\- Dataset checksums matched the acquisition metadata.
-
-\- All 750 grouped folds passed feasibility checks.
-
-\- Sequential and parallel 600-fit pilot results matched exactly.
-
-\- Completed checkpoint recovery succeeded.
-
-\- All 18,000 expected full benchmark records were present.
-
-\- No duplicate result keys were detected.
-
-\- All 120 dataset-classifier-pipeline combinations contained
-
-&#x20; exactly 150 records.
-
-\- All metric values were finite and within their valid ranges.
-
-\- The full benchmark's first repetition matched the pilot
-
-&#x20; results exactly.
-
-\- Matched pipeline metadata checks passed.
-
-
+- All 37 automated tests passed.
+- Dataset checksums matched the acquisition metadata.
+- All 750 grouped folds passed feasibility checks.
+- Sequential and parallel 600-fit pilot results matched exactly.
+- Completed checkpoint recovery succeeded.
+- All 18,000 expected full benchmark records were present.
+- No duplicate result keys were detected.
+- All 120 dataset-classifier-pipeline combinations contained
+  exactly 150 records.
+- All metric values were finite and within their valid ranges.
+- The full benchmark's first repetition matched the pilot
+  results exactly.
+- Matched pipeline metadata checks passed.
 
 The matched metadata checks included test sample counts,
-
 test positive counts, split seeds, model seeds, resampled
-
 training sizes, training positive counts and SMOTE seeds.
 
-
-
 Identical test observation identities are established by the
-
 runner implementation and automated tests. They are not
-
 independently recoverable from the result CSV alone.
 
+## 11. Limitations
 
+1. The experiment includes five datasets and six classifiers.
+   The results are not universal estimates of leakage magnitude.
 
-\## 11. Limitations
+2. Binary target definitions were selected for this benchmark.
+   Alternative target definitions may produce different results.
 
+3. Classifier configurations were fixed without hyperparameter
+   optimization.
 
+4. Only standard SMOTE with five neighbors was evaluated.
+   Other oversampling methods may exhibit different behavior.
 
-1\. The experiment includes five datasets and six classifiers.
+5. Controlled synthetic observations were sampled from a
+   full-data SMOTE pool. Individual synthetic parentage and
+   exposure to held-out observations were not measured.
 
-&#x20;  The results are not universal estimates of leakage magnitude.
+6. Matching training sizes and class counts does not guarantee
+   identical synthetic feature distributions.
 
+7. Grouping identical feature vectors prevents exact feature
+   duplicates from crossing original training and test
+   partitions but does not eliminate every possible source of
+   dependence between observations.
 
+8. Page Blocks does not provide document identifiers in the
+   acquired feature table. Document-level separation could
+   therefore not be enforced.
 
-2\. Binary target definitions were selected for this benchmark.
+9. Some datasets contain mathematically related or constrained
+   features. SMOTE interpolation may generate observations
+   that do not preserve every domain-specific constraint.
 
-&#x20;  Alternative target definitions may produce different results.
+10. Repeated cross-validation measurements are dependent.
+    Reported repetition frequencies and variability are
+    descriptive rather than independent statistical evidence.
 
+11. The benchmark is exploratory. The observed classifier
+    rankings and dataset-level patterns require validation on
+    additional datasets before broader generalization.
 
+12. The conventional incorrect pipeline changes multiple
+    aspects of evaluation simultaneously. Its apparent
+    performance differences cannot isolate the contribution
+    of each individual source of bias.
 
-3\. Classifier configurations were fixed without hyperparameter
+## 12. Reproduction
 
-&#x20;  optimization.
+See the [reproducibility guide](REPRODUCIBILITY.md)
+for environment setup, dataset acquisition and validation.
 
-
-
-4\. Only standard SMOTE with five neighbors was evaluated.
-
-&#x20;  Other oversampling methods may exhibit different behavior.
-
-
-
-5\. Controlled synthetic observations were sampled from a
-
-&#x20;  full-data SMOTE pool. Individual synthetic parentage and
-
-&#x20;  exposure to held-out observations were not measured.
-
-
-
-6\. Matching training sizes and class counts does not guarantee
-
-&#x20;  identical synthetic feature distributions.
-
-
-
-7\. Grouping identical feature vectors prevents exact feature
-
-&#x20;  duplicates from crossing original training and test
-
-&#x20;  partitions but does not eliminate every possible source of
-
-&#x20;  dependence between observations.
-
-
-
-8\. Page Blocks does not provide document identifiers in the
-
-&#x20;  acquired feature table. Document-level separation could
-
-&#x20;  therefore not be enforced.
-
-
-
-9\. Some datasets contain mathematically related or constrained
-
-&#x20;  features. SMOTE interpolation may generate observations
-
-&#x20;  that do not preserve every domain-specific constraint.
-
-
-
-10\. Repeated cross-validation measurements are dependent.
-
-&#x20;   Reported repetition frequencies and variability are
-
-&#x20;   descriptive rather than independent statistical evidence.
-
-
-
-11\. The benchmark is exploratory. The observed classifier
-
-&#x20;   rankings and dataset-level patterns require validation on
-
-&#x20;   additional datasets before broader generalization.
-
-
-
-12\. The conventional incorrect pipeline changes multiple
-
-&#x20;   aspects of evaluation simultaneously. Its apparent
-
-&#x20;   performance differences cannot isolate the contribution
-
-&#x20;   of each individual source of bias.
-
-
-
-\## 12. Reproduction
-
-
-
-Install the dependencies listed in requirements.txt.
-
-
-
-Acquire the datasets:
-
-
+To regenerate summaries and figures from archived results:
 
 ```bash
-
-python tools/download\_datasets.py
-
+python tools/analyze_real_world.py
 ```
 
-
-
-Run the automated tests:
-
-
+To execute a fresh benchmark, use an empty output directory:
 
 ```bash
-
-python -m pytest -q
-
+python src/real_world_experiment.py --repetitions 30 --workers 8 --output reruns/real_world/fresh
+python tools/analyze_real_world.py --input reruns/real_world/fresh
 ```
-
-
-
-Execute the full benchmark:
-
-
-
-```bash
-
-python src/real\_world\_experiment.py --repetitions 30 --workers 8 --output results/real\_world/full
-
-```
-
-
-
-Generate statistical summaries and figures:
-
-
-
-```bash
-
-python tools/analyze\_real\_world.py
-
-```
-
-
 
 The experiment configuration, dataset checksums, runner
-
 checksum and execution records are stored in config.json.
 
-
-
-The runner supports checkpoint recovery. Re-executing an
-
-already completed configuration does not repeat model fitting.
-
-
-
-\## 13. Result files
-
-
+## 13. Result files
 
 All full benchmark results are stored in
-
-`results/real\_world/full/`.
-
-
+`results/real_world/full/`.
 
 | File | Description |
-
 |---|---|
-
 | raw.csv | All 18,000 fold-level evaluations |
-
 | config.json | Experimental configuration and execution metadata |
-
-| repetition\_summary.csv | 3,600 repetition-level metric records |
-
-| pipeline\_summary.csv | 120 pipeline-level statistical summaries |
-
-| paired\_differences.csv | 5,400 repetition-level differences |
-
-| statistical\_summary.csv | 180 comparison-level statistical summaries |
-
-
+| repetition_summary.csv | 3,600 repetition-level metric records |
+| pipeline_summary.csv | 120 pipeline-level statistical summaries |
+| paired_differences.csv | 5,400 repetition-level differences |
+| statistical_summary.csv | 180 comparison-level statistical summaries |
 
 Seven figures are provided in PNG and SVG formats.
 
-
-
 The sequential pilot and parallel validation results are
-
 retained separately.
 
-
-
-\## 14. Conclusion
-
-
+## 14. Conclusion
 
 The real-world benchmark extends the synthetic leakage
-
 experiments to five datasets and six classifiers.
 
-
-
 Controlled contamination increased mean ROC-AUC in 28 of 30
-
 dataset-classifier combinations and mean Average Precision in
-
 29 of 30 combinations.
 
-
-
 The magnitude of inflation varied considerably across datasets
-
 and classifiers. K-Nearest Neighbors and Random Forest were
-
 particularly susceptible under the evaluated configurations.
 
-
-
 Correctly applied SMOTE did not consistently improve
-
 classification performance, especially when evaluated using
-
 Average Precision.
 
-
-
 These findings reinforce the importance of restricting
-
 oversampling and fitted preprocessing operations to training
-
 partitions during model evaluation.
 
-
-
 They also demonstrate why evaluation on unchanged original
-
 test observations is necessary when attempting to distinguish
-
 leakage-related performance inflation from changes in the
-
 evaluation population.

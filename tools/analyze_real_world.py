@@ -5,6 +5,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import argparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -476,6 +477,22 @@ def print_summary(summary):
 
 
 def main():
+    global OUT
+
+    parser = argparse.ArgumentParser(
+        description="Analyze real-world leakage experiments"
+    )
+
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=ROOT / "results" / "real_world" / "full",
+        help="Directory containing full experimental results"
+    )
+
+    args = parser.parse_args()
+    OUT = args.input.resolve()
+
     df, config = load_results()
 
     print(f"Validated {len(df)} result records.")

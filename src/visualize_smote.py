@@ -7,7 +7,6 @@ from generate_data import generate_data
 
 X, y = generate_data()
 
-# Apply SMOTE
 smote = SMOTE(random_state=42, k_neighbors=5)
 X_resampled, y_resampled = smote.fit_resample(X, y)
 
@@ -18,7 +17,6 @@ print("Before SMOTE:", np.bincount(y))
 print("After SMOTE:", np.bincount(y_resampled))
 print("Synthetic samples:", len(X_synthetic))
 
-# Visualisation
 fig, axes = plt.subplots(1, 2, figsize=(12, 5))
 
 for ax in axes:
