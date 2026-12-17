@@ -51,9 +51,9 @@ python -m pytest -q
 Expected results:
 
 - No broken requirements found.
-- 42 passing tests.
+- 46 collected tests.
 
-The complete test suite was validated in a separate clean
+The original 42-test suite was validated in a separate clean
 Python 3.13 environment on Windows.
 
 The recorded execution time was 114.20 seconds.
@@ -70,6 +70,7 @@ this stage.
 python tools/compare_results.py
 python tools/analyze_controlled.py
 python tools/analyze_real_world.py
+python tools/analyze_revision.py
 ```
 
 These commands regenerate the statistical summaries and
@@ -357,8 +358,8 @@ in the tested environment.
 
 ## 8. Checkpoint recovery
 
-The experimental runners preserve completed experimental
-records in checkpoint files.
+The reproduction, controlled and real-world runners preserve completed experimental
+records in checkpoint files. Supplementary runners do not support automatic resume.
 
 To resume an interrupted experiment, repeat the original
 command using the same output directory and experimental
@@ -386,7 +387,7 @@ Hardware: Intel Core Ultra 5 125H, Windows.
 | Reproduction pilot | 6 | 13.27 seconds |
 | Controlled synthetic full run | 8 | 723.25 seconds |
 | Real-world full run | 8 | 624.75 seconds |
-| Complete test suite | Not applicable | 114.20 seconds |
+| Original 42-test suite | Not applicable | 114.20 seconds |
 
 The full paper reproduction was completed across multiple
 execution sessions, including sequential execution and
@@ -430,11 +431,21 @@ samples and newer dependency versions than the original
 study. Exact numerical replication of the author's
 results is not expected.
 
-The complete automated test suite was validated in a
-fresh Windows environment. Full experimental training
-was not repeated during that final environment validation.
+The original 42-test suite was validated in a fresh Windows environment. Four supplementary tests subsequently passed on Windows. Full experimental training was not repeated during the clean-environment validation.
 
 Cross-platform bitwise equality is not guaranteed.
 
 For methodological details and limitations, consult the
 individual experiment reports and the research log.
+
+## 12. Supplementary experiments
+
+Use empty output directories for these runners; automatic resume is not supported.
+
+```bash
+python src/auxiliary_control.py --workers 8 --output reruns/auxiliary/full
+python src/parameter_sensitivity.py --workers 8 --output reruns/parameter_sensitivity/full
+python tools/analyze_revision.py
+```
+
+The supplementary analysis reads the archived full results. The auxiliary and sensitivity runners reference the archived controlled and reproduction results respectively.

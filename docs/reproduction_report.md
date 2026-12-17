@@ -82,6 +82,8 @@ at a ratio of 100%.
 
 ## Implementation differences
 
+The article specifies C=50 and gamma=500, whereas the archived implementation uses C=500 and gamma=50. Matched sensitivity results and Monte Carlo agreement statistics are reported in the [supplementary analysis](supplementary_analysis.md).
+
 | Dependency | Original | LeakBench |
 |---|---|---|
 | NumPy | 1.24.3 | 2.3.5 |
@@ -131,8 +133,7 @@ The numerical and qualitative agreement supports
 successful independent reproduction of the original
 synthetic simulation.
 
-No claim of methodological novelty or exact numerical
-replication is made.
+The agreement is condition-level; individual archived scores are not reproduced exactly.
 
 The subsequent [controlled experiment](controlled_experiment_report.md)
 holds original test observations fixed and matches

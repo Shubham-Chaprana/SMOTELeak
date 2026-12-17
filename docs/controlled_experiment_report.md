@@ -56,7 +56,7 @@ For 1000 majority observations at this ratio:
 
 Mean inflation decreased as class balance increased.
 
-All 300 balanced negative-control comparisons produced identical
+All 300 balanced sanity-check comparisons produced identical
 scores across the three pipelines and zero inflation.
 
 ## Interpretation
@@ -116,3 +116,5 @@ results/controlled/full/
 - All 50 sequential and parallel pilot records matched exactly.
 - Completed checkpoint recovery was successfully verified.
 - No experimental records were recomputed during checkpoint recovery.
+
+The [supplementary analysis](supplementary_analysis.md) evaluates an independent auxiliary generation pool and conventional stratified resampling on the same 1,500 trials.

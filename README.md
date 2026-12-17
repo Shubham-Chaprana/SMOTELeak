@@ -50,9 +50,11 @@ The controlled experiment uses identical original test observations and matched 
 - 1,500 experimental comparisons.
 - Positive ROC-AUC inflation in 1,165 of 1,200 imbalanced comparisons (97.08%).
 - Mean inflation between 0.2911 and 0.3271 at a minority-to-majority ratio of 10%.
-- Identical pipeline scores in all 300 balanced negative-control comparisons.
+- Identical pipeline scores in all 300 balanced sanity-check comparisons.
 
 [Controlled experiment report](docs/controlled_experiment_report.md)
+
+The independent auxiliary control yields positive contaminated-minus-auxiliary differences in 1,168 of 1,200 imbalanced trials. The article-stated SVC configuration also preserves positive mean inflation in all 16 evaluated imbalanced conditions. See the [supplementary analysis](docs/supplementary_analysis.md).
 
 ### 3. Real-world benchmark
 
@@ -119,7 +121,7 @@ python -m pip check
 python -m pytest -q
 ```
 
-The complete suite contains 42 tests covering experimental pipelines, dataset integrity, partition validation, deterministic execution, checkpoint handling and original results conversion.
+The complete suite contains 46 tests covering experimental pipelines, dataset integrity, partition validation, deterministic execution, checkpoint handling and original results conversion.
 
 ### Regenerate analysis
 
@@ -129,6 +131,7 @@ Raw experimental results are included. Model training is not required to regener
 python tools/compare_results.py
 python tools/analyze_controlled.py
 python tools/analyze_real_world.py
+python tools/analyze_revision.py
 ```
 
 For full experimental runs, dataset acquisition, source verification, execution parameters and checkpoint recovery, see the [reproducibility guide](docs/REPRODUCIBILITY.md).
@@ -142,7 +145,7 @@ For full experimental runs, dataset acquisition, source verification, execution 
 - The conventional incorrect pipeline changes both the splitting procedure and test population. Its scores are not directly comparable to the matched pipelines. Average precision is also sensitive to class prevalence.
 - Duplicate feature grouping does not guarantee separation of all observations originating from the same underlying entity.
 
-LeakBench is an independent reproduction and exploratory empirical extension, not a claim of discovering oversampling-induced data leakage.
+The study is an independent reproduction and exploratory empirical extension.
 
 ## Documentation
 

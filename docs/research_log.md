@@ -1,16 +1,18 @@
-# Research log  -  Sprint 1
+# Research log
 
-Retrospective log compiled from development notes, saved scripts and experimental results.
+## Synthetic simulation reproduction
+
+Retrospective record of experimental configurations, execution and validation.
 
 * Established Python 3.13 virtual environment and pinned core scientific packages. Generated a 500:50 two-feature null dataset and visualized 450 SMOTE samples.
 * Exploratory SVC used C=50, gamma=500, stratified split and decision scores; baseline AUC .4700, correct .4740, incorrect .8439 (reported terminal results). These are preliminary, not paper-aligned results.
-* Inspected author source: corrected hyperparameters to C=500, gamma=50; adopted probability scores, unstratified split and source label ordering. Introduced explicit per-run seeds for reproducibility.
+* The source-aligned reproduction used C=500, gamma=50; adopted probability scores, unstratified split and source label ordering. Introduced explicit per-run seeds for reproducibility.
 * Pilot: 40/40 successful comparisons, 48.05 seconds recorded; expected qualitative trend observed. Full run: 8,000 attempts, 7,900 successful, 100 recorded failures. No failed rows discarded from raw data.
-* Sequential execution was inefficient. Stopped after 7,300 saved rows and resumed with six processes; recovery took 1099.51 seconds (18m 20s). Total runtime not precisely logged. Both backups matched all corresponding final records. Future experiments use small sequential and parallel pilots before full launch.
+* The full run used sequential execution followed by six-worker checkpoint recovery. Recovery of the remaining 700 records took 1099.51 seconds. Total elapsed time was not recorded precisely. Both 7,300-record checkpoints matched the final records.
 * Compared author archive with full results; condition-level statistics and plots stored in comparison directory. Original archive failure positions match; exact original exception unknown. See reproduction report for numerical agreement and limitations.
-* Refactored into unified runner; three tests passed, fresh six-worker pilot matched all 40 archived scores exactly in Linux, complete checkpoint preserved. Windows smoke test subsequently passed; see Final Windows validation below. No full rerun required on current evidence.
+* Three reproduction tests passed. A six-worker Linux pilot matched all 40 archived scores exactly; completed-checkpoint recovery was verified.
 
-### Final Windows validation
+### Windows validation
 
 * Unified multiprocessing runner successfully validated on Windows with Python 3.13 and Intel Core Ultra 5 125H.
 * Complete checkpoint containing 8,000 records detected and preserved without rerunning experiments.
@@ -18,10 +20,10 @@ Retrospective log compiled from development notes, saved scripts and experimenta
 * Measured pilot speedup: 3.62x, corresponding to a 72.4% runtime reduction.
 * Parallel and sequential pilot raw CSV records matched exactly.
 * Original-paper comparison metrics recalculated successfully.
-* Final repository audit confirmed 8,000 experimental records, zero duplicate experiment keys and zero seed mismatches.
-* Three automated tests passed during the sandbox pre-commit audit.
+* Record validation confirmed 8,000 experimental records, zero duplicate experiment keys and zero seed mismatches.
+* Three automated tests passed during the initial validation.
 
-## Sprint 2 - Controlled extension
+## Controlled extension
 
 * Designed a fixed-test-set experiment with three pipelines,
 matched original training observations and matched SMOTE counts.
@@ -39,15 +41,15 @@ matched original training observations and matched SMOTE counts.
 * Positive inflation observed in 1165 of 1200 imbalanced runs.
 * All 12 imbalanced conditions had individual 95% confidence
 intervals entirely above zero.
-* All 300 balanced negative controls produced zero inflation.
+* All 300 balanced sanity checks produced zero inflation.
 * Generated statistical summaries and three figures in PNG and SVG.
-* Independent repository audit recalculated statistical results
+* Raw-result validation recalculated statistical results
 and confirmed exact pilot-to-full-run record equality.
 * Pilot configuration was overwritten during checkpoint verification;
 original execution timing is preserved in the report and research log.
-* Further synthetic experiments deferred to avoid scope expansion.
 
-## Sprint 3: Real-world leakage benchmark
+
+## Real-world leakage benchmark
 
 ### Objective
 
@@ -99,21 +101,6 @@ ROC-AUC was the primary metric and Average Precision was the
 secondary metric.
 
 No dataset-specific hyperparameter optimization was performed.
-
-### Implementation
-
-Created or updated:
-
-- tools/download_datasets.py
-- data/README.md
-- data/raw/metadata.json
-- src/real_world_experiment.py
-- tests/test_real_world_experiment.py
-- tools/analyze_real_world.py
-- docs/real_world_experiment_report.md
-
-Implemented deterministic seed generation, parallel execution,
-checkpoint recovery and configuration validation.
 
 ### Validation
 
@@ -209,22 +196,7 @@ Conventional incorrect pipeline differences are interpreted
 as apparent performance differences because the evaluation
 population and partitioning protocol are altered.
 
-### Outcome
-
-Completed the real-world extension with five datasets, six
-classifiers, four experimental pipelines and 18,000 outer
-model fits.
-
-The full experimental methodology, results, figures and
-limitations are documented in real_world_experiment_report.md.
-
-Further experimental expansion is not planned for the current
-benchmark scope.
-
-The next sprint focuses on repository auditing, documentation,
-publication preparation and technical communication.
-
-## Sprint 4: Reproducibility validation
+## Reproducibility validation
 
 Date: 2026-12-15
 
@@ -245,17 +217,10 @@ model configurations and statistical methodology remain unchanged.
 
 Full model training was not repeated during this validation.
 
-### Reproducibility documentation and analysis portability
+### Analysis portability
 
-Added a root README and a dedicated reproducibility guide
-covering environment setup, experimental execution,
-checkpoint recovery and expected results.
+The controlled and real-world analysis utilities reproduced the archived statistics using copies of the raw results in separate directories. This validation did not repeat model training.
 
-Added optional input directory arguments to the controlled
-and real-world analysis utilities.
+## Supplementary experimental validation
 
-Both utilities were validated using copies of the archived
-raw results in separate directories. All validation checks
-passed and the reported numerical findings remained unchanged.
-
-No experimental or statistical methodology was modified.
+The auxiliary control and conventional stratified resampling comparison were evaluated across 1,500 trials. Original controlled scores matched exactly. The article-stated SVC configuration was evaluated across 2,000 matched reproduction trials. Four supplementary tests passed on Windows; three sensitivity trials matched sequential and parallel execution exactly. Supplementary statistics and methodological constraints are recorded in [supplementary analysis](supplementary_analysis.md).

@@ -1,0 +1,8 @@
+{
+  "pilot": false,
+  "workers": 8,
+  "comparisons": 1500,
+  "original_scores_exact": true,
+  "original_max_absolute_difference": 0.0,
+  "script_sha256": "36eae73be921cff01817eba14774786fbdf41ce873e1af2b7c96ba311246c4c5"
+}
