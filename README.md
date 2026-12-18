@@ -98,6 +98,8 @@ Experiments were executed using Python 3.13 on an Intel Core Ultra 5 125H CPU. D
 ### Installation
 
 ```bash
+git clone https://github.com/Shubham-Chaprana/SMOTELeak.git
+cd SMOTELeak
 python -m venv .venv
 ```
 
@@ -167,5 +169,9 @@ Individual UCI dataset citations are provided in the dataset documentation.
 The original SMOTELeak software is distributed under the [MIT License](LICENSE).
 
 Third-party datasets and converted original simulation results retain their respective CC BY 4.0 licenses. Attribution and modification details are provided in their provenance documentation.
+
+Cite the archived research artifact:
+
+Chaprana, S. (2026). *SMOTELeak: Reproduction and Controlled Evaluation of SMOTE-Induced Data Leakage*, version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25376568.
 
 Citation metadata is available in [CITATION.cff](CITATION.cff).

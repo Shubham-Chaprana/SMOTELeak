@@ -5,7 +5,11 @@ type: software
 authors:
   - given-names: Shubham
     family-names: Chaprana
+    orcid: "https://orcid.org/0009-0001-9741-7798"
 version: 1.0.0
+date-released: 2026-12-18
+doi: 10.5281/zenodo.25376568
+repository-code: "https://github.com/Shubham-Chaprana/SMOTELeak"
 license: MIT
 abstract: >-
   An independent reproduction and controlled empirical evaluation
