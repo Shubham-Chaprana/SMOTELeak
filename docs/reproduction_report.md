@@ -51,7 +51,7 @@ The reproduced failures concern insufficient minority
 neighbours for SMOTE. The original implementation
 catches exceptions without recording their causes.
 
-| Metric | Original | LeakBench | Condition-level MAE | RMSE |
+| Metric | Original | SMOTELeak | Condition-level MAE | RMSE |
 |---|---:|---:|---:|---:|
 | Correct ROC-AUC | 0.501790 | 0.499123 | 0.008799 | 0.012559 |
 | Incorrect ROC-AUC | 0.642610 | 0.641785 | 0.006828 | 0.009212 |
@@ -84,7 +84,7 @@ at a ratio of 100%.
 
 The article specifies C=50 and gamma=500, whereas the archived implementation uses C=500 and gamma=50. Matched sensitivity results and Monte Carlo agreement statistics are reported in the [supplementary analysis](supplementary_analysis.md).
 
-| Dependency | Original | LeakBench |
+| Dependency | Original | SMOTELeak |
 |---|---|---|
 | NumPy | 1.24.3 | 2.3.5 |
 | scikit-learn | 1.2.2 | 1.8.0 |
@@ -95,7 +95,7 @@ The article specifies C=50 and gamma=500, whereas the archived implementation us
 The original implementation uses a global random
 number generator and 30 loky workers.
 
-LeakBench assigns an explicit seed to each repetition
+SMOTELeak assigns an explicit seed to each repetition
 using `SeedSequence([42, N, balance, repetition])`.
 
 The full reproduction was initially executed

@@ -38,7 +38,7 @@ All 8,000 attempted simulations are retained, including
 The numerical scores were not modified.
 
 The converted original results remain licensed under
-CC BY 4.0, independently of the LeakBench software license.
+CC BY 4.0, independently of the SMOTELeak software license.
 
 ## Independent verification
 

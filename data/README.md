@@ -20,7 +20,7 @@ License: https://creativecommons.org/licenses/by/4.0/
 Full dataset citations are available through the DOI records above.
 
 The derived CSV files retain their respective source dataset
-licenses, independently of the LeakBench software license.
+licenses, independently of the SMOTELeak software license.
 
 ## Acquisition
 

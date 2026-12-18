@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or benchmark in your research, please cite it using the metadata below."
-title: "LeakBench: Reproduction and Controlled Evaluation of SMOTE-Induced Data Leakage"
+title: "SMOTELeak: Reproduction and Controlled Evaluation of SMOTE-Induced Data Leakage"
 type: software
 authors:
   - given-names: Shubham

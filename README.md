@@ -1,10 +1,10 @@
-# LeakBench
+# SMOTELeak
 
 Reproduction and controlled evaluation of SMOTE-induced data leakage in machine learning.
 
 Applying synthetic oversampling before data partitioning can introduce information from held-out observations into the training process and inflate estimated model performance.
 
-LeakBench investigates this bias through an independent reproduction of a published simulation, controlled synthetic experiments and a real-world benchmark.
+SMOTELeak investigates this bias through an independent reproduction of a published simulation, controlled synthetic experiments and a real-world benchmark.
 
 ## Evaluation pipelines
 
@@ -164,7 +164,7 @@ Individual UCI dataset citations are provided in the dataset documentation.
 
 ## License and citation
 
-The original LeakBench software is distributed under the [MIT License](LICENSE).
+The original SMOTELeak software is distributed under the [MIT License](LICENSE).
 
 Third-party datasets and converted original simulation results retain their respective CC BY 4.0 licenses. Attribution and modification details are provided in their provenance documentation.
 

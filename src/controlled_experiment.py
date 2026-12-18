@@ -246,7 +246,7 @@ def generate_summary(df):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="LeakBench controlled leakage experiment"
+        description="SMOTELeak controlled leakage experiment"
     )
 
     parser.add_argument(
@@ -312,7 +312,7 @@ def main():
 
     start = time.perf_counter()
 
-    print("\n--- LeakBench controlled experiment ---")
+    print("\n--- SMOTELeak controlled experiment ---")
     print(f"Total comparisons: {total}")
     print(f"Preserved: {preserved}")
     print(f"Remaining: {len(pending)}")
